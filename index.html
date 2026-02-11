@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person - Meenu</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header-text {
+            color: #ff4d6d;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sub-text {
+            color: #c9184a;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #a0a0a0; color: white; }
+
+        .gif-container img {
+            width: 220px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <div class="gif-container">
+        <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHBic3R6ZTFueWp6emJ6ZTFueWp6emJ6ZTFueWp6emJ6ZTFueWp6ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c7u94JC6m7qfT2x7Y4/giphy.gif" alt="Cute hearts">
+    </div>
+
+    <h1 class="header-text" id="question">Meenu, will you be my Valentine? 🌹</h1>
+    <p class="sub-text" id="subtext">From your Shuttu</p>
+
+    <div class="container" id="btnContainer">
+        <button id="yesBtn">Yes!</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const subtext = document.getElementById('subtext');
+        const mainGif = document.getElementById('mainGif');
+        const music = document.getElementById('bgMusic');
+
+        let noScale = 1;
+        let yesScale = 1;
+
+        const messages = [
+            "Are you sure?",
+            "Meenu please...",
+            "Think again!",
+            "Shuttu will be sad :(",
+            "You're breaking my heart!",
+            "I'm gonna cry...",
+            "Just click Yes!"
+        ];
+        let msgIndex = 0;
+
+        noBtn.addEventListener('click', () => {
+            noScale -= 0.12;
+            yesScale += 0.4;
+            
+            // Change the No button text to be funny
+            noBtn.innerText = messages[msgIndex % messages.length];
+            msgIndex++;
+
+            if (noScale <= 0.2) {
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+            }
+            
+            noBtn.style.transform = `scale(${noScale})`;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "YAY! Meenu + Shuttu Forever! ❤️";
+            subtext.innerText = "I love you so much, Meenu! Best Valentine's ever!";
+            document.getElementById('btnContainer').style.display = 'none';
+            mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmc5cXNueGZueXFueGZueXFueGZueXFueGZueXFueGZueXFueGZueCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/iCVz2SSs8Bv-K3S-K0/giphy.gif";
+            
+            // Confetti Explosion
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            
+            // Continuous confetti for 5 seconds
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+              if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        });
+
+        function toggleMusic() {
+            if (music.paused) music.play();
+            else music.pause();
+        }
+    </script>
+</body>
+</html>
